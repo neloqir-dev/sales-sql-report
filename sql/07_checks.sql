@@ -2,8 +2,10 @@
 SELECT '明細の無い注文' AS 確かめること,
        (SELECT COUNT(*) FROM orders o WHERE NOT EXISTS (SELECT 1 FROM order_items i WHERE i.order_id = o.id)) AS 数
 UNION ALL
+-- 数字の並びだけでなく、本当にある日時かも見る（27時や2月30日は、読み直すと元の文字と同じにならない）
 SELECT '日時の形がちがう注文',
-       (SELECT COUNT(*) FROM orders WHERE ordered_at NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] [0-9][0-9]:[0-9][0-9]')
+       (SELECT COUNT(*) FROM orders WHERE ordered_at NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] [0-9][0-9]:[0-9][0-9]'
+           OR strftime('%Y-%m-%d %H:%M', ordered_at, '+0 days') IS NOT ordered_at)
 UNION ALL
 SELECT 'クーポンが代金より大きい注文',
        (SELECT COUNT(*) FROM order_sales WHERE sales <= 0)

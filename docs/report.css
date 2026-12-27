@@ -4,7 +4,8 @@
   --grid: #e7e7e7; --axis: #c2c2c2; --series-1: #257de0; --series-2: #f47230; --border: rgba(11,11,11,0.10);
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: #f9f9f9; color: #191919; font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; line-height: 1.7; font-size: 15px; }
+body { margin: 0; background: #f9f9f9; color: #191919; font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; line-height: 1.7; font-size: 15px; word-break: auto-phrase; text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
 .banner { background: #23282d; color: #fff; text-align: center; font-size: 13px; padding: 6px 12px; }
 main { max-width: 1000px; margin: 0 auto; padding: 16px 20px 48px; }
 h1 { font-size: 22px; margin: 8px 0 4px; }
@@ -16,9 +17,12 @@ section { background: var(--surface-1); border: 1px solid var(--border); border-
 .tl { color: var(--text-secondary); font-size: 13px; }
 .tv { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .delta { font-size: 12px; color: var(--text-secondary); }
+.warn { background: #fdecea; border-left: 4px solid #b3261e; padding: 8px 12px; margin: 8px 0; font-size: 14px; }
 .notes { margin: 0 0 8px; padding-left: 20px; }
 .caveat { font-size: 13px; color: var(--text-secondary); background: #fff8e6; border-radius: 6px; padding: 6px 10px; }
-.chart { width: 100%; height: auto; display: block; }
+/* 760 より小さく縮めない（グラフの字が 12px より小さくなるため）。せまい時は枠の中を横に動かす */
+.chart-scroll { overflow-x: auto; }
+.chart { width: 100%; min-width: 760px; height: auto; display: block; }
 .chart .grid { stroke: var(--grid); stroke-width: 1; }
 .chart .axis { stroke: var(--axis); stroke-width: 1; }
 .chart .tick, .chart .label, .chart .value, .chart .direct { font-size: 12px; fill: var(--text-secondary); }
@@ -44,8 +48,7 @@ th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: le
 thead th { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
 td.num { text-align: right; font-variant-numeric: tabular-nums; }
 table.heatmap td.heat { border: 2px solid var(--surface-1); text-align: center; }
-details { margin-top: 8px; }
-summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; }
+summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; padding: 11px 0; min-height: 44px; }
 pre { background: #22252a; color: #e8e6df; padding: 10px 12px; border-radius: 8px; overflow: auto; font-size: 12px; line-height: 1.5; }
 .tip { position: fixed; pointer-events: none; background: #191919; color: #fff; font-size: 13px; padding: 4px 8px; border-radius: 6px; z-index: 10; }
 @media (max-width: 700px) {
@@ -54,6 +57,6 @@ pre { background: #22252a; color: #e8e6df; padding: 10px 12px; border-radius: 8p
   section { padding: 12px; }
   .tiles { grid-template-columns: 1fr 1fr; }
   .tv { font-size: 20px; }
-  .chart-scroll { overflow-x: auto; }
-  .chart-scroll .chart { min-width: 620px; }
 }
+/* 2列だと金額の箱が枠からはみ出す幅 */
+@media (max-width: 350px) { .tiles { grid-template-columns: 1fr; } }
