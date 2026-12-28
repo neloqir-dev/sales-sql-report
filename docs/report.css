@@ -16,7 +16,7 @@ section { background: var(--surface-1); border: 1px solid var(--border); border-
 .tile { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: grid; }
 .tl { color: var(--text-secondary); font-size: 13px; }
 .tv { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.delta { font-size: 12px; color: var(--text-secondary); }
+.delta { font-size: 12px; color: var(--text-secondary); word-break: keep-all; overflow-wrap: anywhere; }
 .warn { background: #fdecea; border-left: 4px solid #b3261e; padding: 8px 12px; margin: 8px 0; font-size: 14px; }
 .notes { margin: 0 0 8px; padding-left: 20px; }
 .caveat { font-size: 13px; color: var(--text-secondary); background: #fff8e6; border-radius: 6px; padding: 6px 10px; }
@@ -55,8 +55,8 @@ pre { background: #22252a; color: #e8e6df; padding: 10px 12px; border-radius: 8p
   main { padding: 12px; }
   h1 { font-size: 19px; }
   section { padding: 12px; }
-  .tiles { grid-template-columns: 1fr 1fr; }
   .tv { font-size: 20px; }
 }
-/* 2列だと金額の箱が枠からはみ出す幅 */
-@media (max-width: 350px) { .tiles { grid-template-columns: 1fr; } }
+/* まとめの箱：4列・2列だと、金額がはみ出すか「12か月より」が途中で切れる幅で、列を減らす */
+@media (max-width: 730px) { .tiles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 374px) { .tiles { grid-template-columns: 1fr; } }
